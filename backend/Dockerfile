@@ -11,8 +11,8 @@ COPY src ./src
 # Construir el JAR
 RUN mvn clean package -DskipTests
 
-# Fase de ejecución: Usar una imagen más ligera para ejecutar el JAR
-FROM openjdk:17-jdk-alpine
+# Fase de ejecución: Usar Eclipse Temurin en lugar de openjdk
+FROM eclipse-temurin:17-jdk-alpine
 
 WORKDIR /app
 
