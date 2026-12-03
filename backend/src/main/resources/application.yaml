@@ -7,11 +7,11 @@ security:
   jwt:
     expiration-time: 3600000
     secret-key: ${SECURITY_JWT_SECRET_KEY}
-spring:          
+spring:
   application:
     name: sapresis
   datasource:
-    driver-class-name: org.postgresql.Driver
+    driver-class-name: org.postgresql.Driver          
     password: ${SPRING_DATASOURCE_PASSWORD}
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -20,8 +20,8 @@ spring:
     hibernate:
       ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
     properties:
-      hibernate:        
-        format_sql: true
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
   main:
     allow-circular-references: true
